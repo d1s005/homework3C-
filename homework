@@ -1,0 +1,45 @@
+using System;
+
+namespace Module5
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.Write("Enter width: ");
+            int width = int.Parse(Console.ReadLine());
+            Console.Write("Enter height: ");
+            int height = int.Parse(Console.ReadLine());
+
+            char[,] field = new char[height, width];
+
+            for (int i = 0; i < height; i++)
+            {
+                for (int j = 0; j < width; j++)
+                {
+                    if (i == 0 || i == height - 1)
+                    {
+                        if (j == 0 || j == width - 1)
+                            field[i, j] = '+';
+                        else
+                            field[i, j] = '-';
+                    }
+                    else
+                    {
+                        if (j == 0 || j == width - 1)
+                            field[i, j] = '|';
+                        else
+                            field[i, j] = ' ';
+                    }
+                }
+            }
+
+            for (int i = 0; i < height; i++)
+            {
+                for (int j = 0; j < width; j++)
+                    Console.Write(field[i, j]);
+                Console.WriteLine();
+            }
+        }
+    }
+}
